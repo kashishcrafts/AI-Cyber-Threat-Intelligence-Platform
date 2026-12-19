@@ -1,0 +1,16 @@
+# The CICIDS2017 dataset archive and extracted files are large and
+# are intentionally not committed. Download them and place them in data/.
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
