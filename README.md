@@ -17,7 +17,7 @@ This is a research repo, not a deployed product. It started as an academic quest
 
 ## The dataset
 
-CICIDS2017 is an intrusion detection benchmark created by the Canadian Institute for Cybersecurity. It contains about 2.8 million labeled network flows captured over five days in a controlled environment. Each flow has 78 numeric features such as packet counts, flow duration, flag counts, and inter-arrival times. Flows are labeled either BENIGN or as one of 13 attack types (DoS variants, PortScan, DDoS, brute force, XSS, SQL injection, and others).
+CICIDS2017 is an intrusion detection benchmark created by the Canadian Institute for Cybersecurity. It contains about 2.8 million labeled network flows captured over five days in a controlled environment. Each flow has 78 numeric features such as packet counts, flow duration, flag counts, and inter-arrival times. Flows are labeled either BENIGN or as one of 14 attack types (DoS variants, PortScan, DDoS, brute force, XSS, SQL injection, and others).
 
 Two things about this dataset matter for interpretation:
 
@@ -38,6 +38,8 @@ The notebook expects the dataset archive at `data/MachineLearningCSV.zip`. Steps
    source .venv/bin/activate    # on macOS/Linux
    pip install -r requirements.txt
    ```
+
+   The analysis code needs only the packages in requirements.txt. To open the notebook, also install a notebook frontend: `pip install jupyter` (or use JupyterLab).
 
 2. Download `MachineLearningCSV.zip` and place it at `data/MachineLearningCSV.zip` inside this folder.
 3. Launch the notebook and run it from the top:

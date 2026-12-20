@@ -1,6 +1,9 @@
+# Libraries used by notebooks/AI_CTI_Project.ipynb.
 numpy>=1.26
 pandas>=2.2
 scikit-learn>=1.4
 matplotlib>=3.8
 seaborn>=0.13
 xgboost>=2.1
+
+# Optional: install jupyter (or jupyterlab) separately to open the notebook UI.
