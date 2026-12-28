@@ -1,12 +1,12 @@
 # AI Cyber Threat Intelligence Platform
 
-Read the paper: [AI_CTI_Research_Paper.pdf](paper/AI_CTI_Research_Paper.pdf)
+Read the paper: [corrected copy](paper/AI_CTI_Research_Paper_corrected.pdf), with Fig. 2 withdrawn
 
 Network intrusion detection on CICIDS2017: can flow-level features alone separate benign traffic from attacks? I compare Random Forest and XGBoost as a research project, not a deployed product.
 
 ## Problem
 
-I work with CICIDS2017, a public benchmark of labeled network flows, and ask whether flow-level features alone can classify a connection as benign or as one of 14 attack types. The repository holds the experiment notebook, the paper, the presentation slides, and the figures produced by the run.
+I work with CICIDS2017, a public benchmark of labeled network flows, and ask whether flow-level features alone can classify a connection as benign or as one of 14 attack types. The repository holds the experiment notebook, the paper, the presentation slides, and a leakage audit script.
 
 ## Figures
 
@@ -14,9 +14,7 @@ I work with CICIDS2017, a public benchmark of labeled network flows, and ask whe
 
 The architecture diagram used in the paper.
 
-![Confusion matrix, XGBoost](figures/confusion_matrix.png)
-
-The confusion matrix produced by the notebook.
+An earlier version showed a confusion matrix here. It has been removed. It did not come from the notebook: it was labelled Random Forest, its cells imply about 96% accuracy instead of 99.79%, and it shows more than 900 Infiltration flows when the full dataset has 36. The same figure was Fig. 2 in the original paper. The corrected copy withdraws it.
 
 ## Dataset and approach
 
@@ -39,6 +37,8 @@ Two things about the data matter for interpretation:
 
 ## Results
 
+**These are recorded figures and have not been independently reproduced.** The notebook is committed without outputs, and the random split allows near-identical flows on both sides. Treat them as an upper bound until the audit below has been run.
+
 On the 200,000-row sample with an 80/20 split, from the original recorded run:
 
 | Model | Accuracy |
@@ -47,6 +47,16 @@ On the 200,000-row sample with an 80/20 split, from the original recorded run:
 | XGBoost | 99.70% |
 
 This is an internal comparison between the two models, not a comparison against external baselines. Both classify the majority classes almost perfectly. The headline accuracy is not the whole story: because the data is imbalanced, per-class precision and recall matter more than the aggregate. The hard cases are the rare attacks. For example, recall on the tiny Web Attack classes is noticeably lower, which is expected when a class has a few dozen training examples at most. I report the numbers alongside that caveat.
+
+## Leakage audit
+
+`audit/leakage_audit.py` retrains the Random Forest and reports how much of the score survives fairer tests: test rows with no copy in training, a deduplicated split, and a split by day. It also scores two baselines (always predict the majority class, and destination port alone) and draws confusion matrices from its own predictions.
+
+```bash
+python audit/leakage_audit.py data/MachineLearningCSV.zip
+```
+
+Results are written to `audit/output/`. No audit results are published here yet.
 
 ## How to run
 
